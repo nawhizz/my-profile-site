@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnold | 풀스택 개발자</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #818cf8;
+            --secondary: #a78bfa;
+            --dark-bg: #0a0a0f;
+            --dark-bg-subtle: #0d0d14;
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+        }
+
+        /* Navigation styles */
+        .nav-link {
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hero orb animation */
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-20px, 20px); }
+        }
+
+        .orb-1 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float-orb 12s infinite alternate;
+            top: 10%;
+            left: 10%;
+        }
+
+        .orb-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float-orb 15s infinite alternate;
+            animation-delay: 1s;
+            bottom: 20%;
+            right: 5%;
+        }
+
+        /* Typing animation */
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .typing {
+            overflow: hidden;
+            border-right: 2px solid var(--primary);
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink 0.75s step-end infinite;
+        }
+
+        /* Scroll down indicator */
+        @keyframes bounce-down {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(10px); }
+            60% { transform: translateY(5px); }
+        }
+
+        .scroll-indicator {
+            animation: bounce-down 2s infinite;
+        }
+
+        /* Counter animation */
+        @keyframes counter-popup {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+
+        .counter {
+            animation: counter-popup 0.6s ease-out;
+        }
+
+        /* Card glow effect */
+        .card-glow {
+            box-shadow: 0 0 30px rgba(129, 140, 248, 0.2);
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 0 50px rgba(129, 140, 248, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* Gradient border using pseudo-element */
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .gradient-border {
+            position: relative;
+            background: rgba(13, 13, 20, 0.5);
+            border: 1px solid transparent;
+        }
+
+        /* Fade in up animation */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fade-in-up 0.6s ease-out forwards;
+        }
+
+        .fade-in[style*="--delay"] {
+            animation-delay: var(--delay);
+        }
+
+        /* Tech badge styles */
+        .tech-badge {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 40px rgba(129, 140, 248, 0.4);
+        }
+
+        /* Project card header gradient */
+        .project-header-1 {
+            background: linear-gradient(135deg, #818cf8, #6366f1);
+        }
+
+        .project-header-2 {
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+        }
+
+        .project-header-3 {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+        }
+
+        .project-header-4 {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        /* Project card hover */
+        .project-card {
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(129, 140, 248, 0.2);
+        }
+
+        /* Backdrop blur */
+        .backdrop-blur-xl {
+            backdrop-filter: blur(16px);
+        }
+
+        /* Contact section orb */
+        .contact-orb {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: float-orb 16s infinite alternate;
+            opacity: 0.15;
+        }
+
+        .contact-orb-1 {
+            background: radial-gradient(circle, rgba(129, 140, 248, 1) 0%, transparent 70%);
+            top: -200px;
+            left: -200px;
+        }
+
+        .contact-orb-2 {
+            background: radial-gradient(circle, rgba(167, 139, 250, 1) 0%, transparent 70%);
+            bottom: -200px;
+            right: -200px;
+            animation-delay: 2s;
+        }
+
+        /* SVG icon styles */
+        .svg-icon {
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .svg-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Button pill style */
+        .btn-pill {
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-pill:hover {
+            box-shadow: 0 0 40px rgba(129, 140, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-pill.ghost {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-pill.ghost:hover {
+            background: rgba(129, 140, 248, 0.1);
+            box-shadow: 0 0 30px rgba(129, 140, 248, 0.3);
+        }
+
+        /* Profile photo frame styles */
+        .photo-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+        }
+
+        .glow-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #818cf8, #a78bfa, #818cf8);
+            animation: spin-ring 6s linear infinite;
+            filter: blur(4px);
+            opacity: 0.8;
+        }
+
+        @keyframes spin-ring {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .photo-circle {
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background: #1e1b2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(129, 140, 248, 0.4), inset 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .photo-circle svg {
+            width: 120px;
+            height: 120px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Navigation Header -->
+    <header class="fixed top-0 w-full bg-[#0a0a0f]/90 backdrop-blur-xl border-b border-slate-700/20 z-50">
+        <nav class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold">
+                <span class="bg-gradient-to-r from-[#818cf8] to-[#a78bfa] bg-clip-text text-transparent glow">
+                    Arnold
+                </span>
+            </div>
+            <div class="hidden md:flex gap-8">
+                <a href="#about" class="nav-link text-slate-300 hover:text-white transition">소개</a>
+                <a href="#skills" class="nav-link text-slate-300 hover:text-white transition">기술 스택</a>
+                <a href="#projects" class="nav-link text-slate-300 hover:text-white transition">포트폴리오</a>
+                <a href="#contact" class="nav-link text-slate-300 hover:text-white transition">연락처</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background orbs -->
+        <div class="orb-1"></div>
+        <div class="orb-2"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Column: Text -->
+                <div class="text-center md:text-left">
+                    <p class="text-lg md:text-xl text-slate-400 mb-2 fade-in" style="--delay: 0s;">
+                        Hello.
+                    </p>
+                    <p class="text-xl md:text-2xl text-slate-300 mb-6 fade-in" style="--delay: 0.2s;">
+                        I'm Arnold
+                    </p>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-12 fade-in" style="--delay: 0.3s;">
+                        <span class="bg-gradient-to-r from-[#818cf8] to-[#a78bfa] bg-clip-text text-transparent">
+                            Software Developer
+                        </span>
+                    </h1>
+                    <div class="flex gap-4 justify-center md:justify-start flex-wrap fade-in" style="--delay: 0.6s;">
+                        <a href="#projects" class="btn-pill">
+                            포트폴리오 보기
+                        </a>
+                        <a href="#contact" class="btn-pill ghost">
+                            연락하기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Photo -->
+                <div class="flex items-center justify-center md:justify-end">
+                    <div class="photo-wrapper fade-in" style="--delay: 1.2s;">
+                        <div class="glow-ring"></div>
+                        <div class="photo-circle">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="text-slate-500">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll down indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 scroll-indicator">
+                <svg class="w-6 h-6 text-[#818cf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 relative" style="background-color: var(--dark-bg-subtle);">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center fade-in">
+                <span class="bg-gradient-to-r from-[#818cf8] to-[#a78bfa] bg-clip-text text-transparent">
+                    소개
+                </span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in" style="--delay: 0.1s;">
+                    <div class="border-l-4 border-[#818cf8] pl-6">
+                        <p class="text-lg text-slate-300 leading-relaxed mb-6">
+                            안녕하세요. 저는 20년 이상의 경력을 갖춘 풀스택 개발자입니다.
+                            다양한 SI 프로젝트를 통해 엔터프라이즈 시스템 설계, 개발, 유지보수 경험을 쌓았습니다.
+                        </p>
+                        <p class="text-lg text-slate-300 leading-relaxed">
+                            프론트엔드부터 백엔드, 데이터베이스까지 전 스택을 아우르는 능력으로
+                            사용자 중심의 혁신적인 솔루션을 제공합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="gradient-border rounded-xl p-6 fade-in" style="--delay: 0.2s;">
+                        <div class="text-4xl font-bold text-[#818cf8] mb-2 counter" data-target="20">0</div>
+                        <div class="text-slate-400 text-sm">년 경력</div>
+                    </div>
+                    <div class="gradient-border rounded-xl p-6 fade-in" style="--delay: 0.3s;">
+                        <div class="text-4xl font-bold text-[#a78bfa] mb-2 counter" data-target="50">0</div>
+                        <div class="text-slate-400 text-sm">프로젝트</div>
+                    </div>
+                    <div class="gradient-border rounded-xl p-6 fade-in" style="--delay: 0.4s;">
+                        <div class="text-4xl font-bold text-[#818cf8] mb-2 counter" data-target="10">0</div>
+                        <div class="text-slate-400 text-sm">기술 스택</div>
+                    </div>
+                    <div class="gradient-border rounded-xl p-6 fade-in" style="--delay: 0.5s;">
+                        <div class="text-4xl font-bold text-[#a78bfa] mb-2 counter" data-target="100">0</div>
+                        <div class="text-slate-400 text-sm">만족도 %</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="skills" class="py-20 px-4 relative">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center fade-in">
+                <span class="bg-gradient-to-r from-[#818cf8] to-[#a78bfa] bg-clip-text text-transparent">
+                    기술 스택
+                </span>
+            </h2>
+
+            <!-- Frontend Category -->
+            <div class="mb-16 fade-in" style="--delay: 0.1s;">
+                <div class="flex items-center gap-3 mb-8">
+                    <h3 class="text-2xl font-bold text-white">Frontend</h3>
+                    <div class="h-1 w-12 bg-gradient-to-r from-[#818cf8] to-[#a78bfa]"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- HTML5 -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.2s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-orange-500">
+                                <path d="M8 5h32l-3 34-14 4-14-4zm20 28h11l-1-11H16v-4h21l-2-22H9v4h18v18h-7z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">HTML5</h4>
+                    </div>
+                    <!-- CSS3 -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.3s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-blue-500">
+                                <path d="M9 5l3 34h24l3-34zm9 18h18v-4H18zm1 8h16v-4H19z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">CSS3</h4>
+                    </div>
+                    <!-- JavaScript -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.4s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-yellow-400">
+                                <path d="M8 4h32a4 4 0 014 4v32a4 4 0 01-4 4H8a4 4 0 01-4-4V8a4 4 0 014-4zm8 20c0 4.4-2.2 6-5 6s-5-1.6-5-6v-4h3v4c0 2.2.6 3 2 3s2-.8 2-3v-10h3v10zm9-8c0 4.4-2.2 6-5 6s-5-1.6-5-6v-4h3v4c0 2.2.6 3 2 3s2-.8 2-3v-2c0-2.4.6-4 2-4h1v-3h-1c-3.4 0-4.2 2-4.2 4v2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">JavaScript</h4>
+                    </div>
+                    <!-- React -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.5s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-cyan-400">
+                                <path d="M24 9c-8.3 0-15 2.7-15 6v18c0 3.3 6.7 6 15 6s15-2.7 15-6V15c0-3.3-6.7-6-15-6zm0 24c-7.7 0-14-2.2-14-5V15c0-2.8 6.3-5 14-5s14 2.2 14 5v13c0 2.8-6.3 5-14 5z"/>
+                                <circle cx="24" cy="24" r="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">React</h4>
+                    </div>
+                    <!-- Next.js -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.6s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-white">
+                                <path d="M24 4c11 0 20 9 20 20s-9 20-20 20S4 35 4 24 13 4 24 4zm-8 12h2v16h-2V16zm8 0v16h8v-2h-6v-14h-2zm10 0h2v16h-2V16z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">Next.js</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Category -->
+            <div class="mb-16 fade-in" style="--delay: 0.2s;">
+                <div class="flex items-center gap-3 mb-8">
+                    <h3 class="text-2xl font-bold text-white">Backend</h3>
+                    <div class="h-1 w-12 bg-gradient-to-r from-[#a78bfa] to-[#818cf8]"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- Python -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.3s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-blue-600">
+                                <path d="M24 4c-11 0-20 9-20 20s9 20 20 20 20-9 20-20-9-20-20-20zm-4 6h8c2.2 0 4 1.8 4 4v4h-4v-4h-8v16h8v-4h4v4c0 2.2-1.8 4-4 4h-8c-2.2 0-4-1.8-4-4v-16c0-2.2 1.8-4 4-4z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">Python</h4>
+                    </div>
+                    <!-- Node.js -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.4s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-green-500">
+                                <path d="M24 4c-11 0-20 9-20 20s9 20 20 20 20-9 20-20-9-20-20-20zm-6 28l-6-3.5v-7l6 3.5v7zm0-14l-6-3.5v-7l6 3.5v7zm12 14l-6-3.5v-7l6 3.5v7zm0-14l-6-3.5v-7l6 3.5v7z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">Node.js</h4>
+                    </div>
+                    <!-- Java -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.5s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-orange-600">
+                                <path d="M16 24c0 2-1 4-3 5l-2 1c-2 1-3 2-3 4s1 4 3 5l2 1c2 1 3 3 3 5v1h4v-1c0-2 1-4 3-5l2-1c2-1 3-3 3-5s-1-3-3-4l-2-1c-2-1-3-3-3-5v-2h-4v2zm12-6h8v3h-8v-3zm0 8h8v3h-8v-3z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">Java</h4>
+                    </div>
+                    <!-- Spring -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.6s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-green-600">
+                                <path d="M24 4c11 0 20 9 20 20s-9 20-20 20S4 35 4 24 13 4 24 4zm0 8c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12zm0 4c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8 3.6-8 8-8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">Spring</h4>
+                    </div>
+                    <!-- Express -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.7s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-slate-600">
+                                <path d="M24 4c11 0 20 9 20 20s-9 20-20 20S4 35 4 24 13 4 24 4zm-8 18h4v8h-4v-8zm8-4h4v12h-4v-12zm8 4h4v8h-4v-8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">Express</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database & Cloud Category -->
+            <div class="fade-in" style="--delay: 0.3s;">
+                <div class="flex items-center gap-3 mb-8">
+                    <h3 class="text-2xl font-bold text-white">Database & Cloud</h3>
+                    <div class="h-1 w-12 bg-gradient-to-r from-[#818cf8] to-[#a78bfa]"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    <!-- PostgreSQL -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.4s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-blue-700">
+                                <path d="M24 4c11 0 20 9 20 20s-9 20-20 20S4 35 4 24 13 4 24 4zm0 8c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12zm-2 6h4v12h-4v-12zm4 16h-4v2h4v-2z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">PostgreSQL</h4>
+                    </div>
+                    <!-- MongoDB -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.5s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-green-600">
+                                <path d="M24 4c11 0 20 9 20 20s-9 20-20 20S4 35 4 24 13 4 24 4zm-4 10c0 2.2 2.7 4 6 4s6-1.8 6-4c0-1-1-2-2-3-2-1-4-2-4-2s-6 2-6 5z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">MongoDB</h4>
+                    </div>
+                    <!-- MySQL -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.6s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-blue-500">
+                                <path d="M24 4c11 0 20 9 20 20s-9 20-20 20S4 35 4 24 13 4 24 4zm-6 14h3v8h-3v-8zm6 0h3v8h-3v-8zm6 0h3v8h-3v-8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">MySQL</h4>
+                    </div>
+                    <!-- AWS -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.7s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-orange-500">
+                                <path d="M12 16c-4.4 0-8 3.6-8 8s3.6 8 8 8h24c4.4 0 8-3.6 8-8s-3.6-8-8-8H12zm6 4h3v8h-3v-8zm6 0h3v8h-3v-8zm6 0h3v8h-3v-8z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">AWS</h4>
+                    </div>
+                    <!-- Docker -->
+                    <div class="tech-badge gradient-border rounded-lg p-6 flex flex-col items-center justify-center text-center fade-in" style="--delay: 0.8s;">
+                        <div class="svg-icon">
+                            <svg viewBox="0 0 48 48" fill="currentColor" class="text-blue-400">
+                                <path d="M24 4c11 0 20 9 20 20s-9 20-20 20S4 35 4 24 13 4 24 4zm-8 10h4v4h-4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zm-12 5h4v4h-4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-semibold text-sm">Docker</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 relative" style="background-color: var(--dark-bg-subtle);">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold mb-16 text-center fade-in">
+                <span class="bg-gradient-to-r from-[#818cf8] to-[#a78bfa] bg-clip-text text-transparent">
+                    포트폴리오
+                </span>
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card gradient-border rounded-xl overflow-hidden fade-in" style="--delay: 0.1s;">
+                    <div class="h-2 project-header-1"></div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-white">엔터프라이즈 ERP 시스템</h3>
+                        <p class="text-slate-400 mb-6 text-sm leading-relaxed">
+                            대규모 제조사의 통합 자원 관리(ERP) 시스템 개발. 재무, 인사, 생산 등 전사 시스템을 통합한 엔터프라이즈급 솔루션.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#818cf8]/20 text-[#818cf8] rounded-full text-xs font-medium">Java</span>
+                            <span class="px-3 py-1 bg-[#818cf8]/20 text-[#818cf8] rounded-full text-xs font-medium">Oracle</span>
+                            <span class="px-3 py-1 bg-[#818cf8]/20 text-[#818cf8] rounded-full text-xs font-medium">Spring</span>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-gradient-to-r from-[#818cf8] to-[#6366f1] hover:shadow-lg hover:shadow-[#818cf8]/40 text-white rounded-lg transition font-semibold text-sm">
+                            자세히 보기→
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card gradient-border rounded-xl overflow-hidden fade-in" style="--delay: 0.2s;">
+                    <div class="h-2 project-header-2"></div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-white">모바일 뱅킹 앱</h3>
+                        <p class="text-slate-400 mb-6 text-sm leading-relaxed">
+                            금융권 모바일 뱅킹 애플리케이션 개발. 보안 및 성능을 고려한 실시간 계좌 관리 및 송금 기능.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-[#a78bfa]/20 text-[#a78bfa] rounded-full text-xs font-medium">React Native</span>
+                            <span class="px-3 py-1 bg-[#a78bfa]/20 text-[#a78bfa] rounded-full text-xs font-medium">Node.js</span>
+                            <span class="px-3 py-1 bg-[#a78bfa]/20 text-[#a78bfa] rounded-full text-xs font-medium">MongoDB</span>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-gradient-to-r from-[#a78bfa] to-[#8b5cf6] hover:shadow-lg hover:shadow-[#a78bfa]/40 text-white rounded-lg transition font-semibold text-sm">
+                            자세히 보기 →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card gradient-border rounded-xl overflow-hidden fade-in" style="--delay: 0.3s;">
+                    <div class="h-2 project-header-3"></div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-white">데이터 분석 플랫폼</h3>
+                        <p class="text-slate-400 mb-6 text-sm leading-relaxed">
+                            실시간 데이터 수집, 처리, 시각화 플랫폼. 대용량 데이터 분석 및 대시보드 구축으로 의사결정 지원.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs font-medium">Python</span>
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs font-medium">Pandas</span>
+                            <span class="px-3 py-1 bg-cyan-500/20 text-cyan-400 rounded-full text-xs font-medium">D3.js</span>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-gradient-to-r from-cyan-500 to-cyan-600 hover:shadow-lg hover:shadow-cyan-500/40 text-white rounded-lg transition font-semibold text-sm">
+                            자세히 보기 →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card gradient-border rounded-xl overflow-hidden fade-in" style="--delay: 0.4s;">
+                    <div class="h-2 project-header-4"></div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold mb-3 text-white">전자상거래 플랫폼</h3>
+                        <p class="text-slate-400 mb-6 text-sm leading-relaxed">
+                            대규모 쇼핑몰 플랫폼 구축. 상품 관리, 결제 시스템, 고객 관계 관리(CRM)를 통합한 완전한 이커머스 솔루션.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-medium">Next.js</span>
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-medium">PostgreSQL</span>
+                            <span class="px-3 py-1 bg-green-500/20 text-green-400 rounded-full text-xs font-medium">AWS</span>
+                        </div>
+                        <button class="w-full px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 hover:shadow-lg hover:shadow-green-500/40 text-white rounded-lg transition font-semibold text-sm">
+                            자세히 보기 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative min-h-[500px] py-20 px-4 overflow-hidden flex items-center justify-center">
+        <!-- Background orbs -->
+        <div class="contact-orb contact-orb-1"></div>
+        <div class="contact-orb contact-orb-2"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto text-center w-full">
+            <h2 class="text-4xl md:text-5xl font-bold mb-8 fade-in">
+                <span class="bg-gradient-to-r from-[#818cf8] to-[#a78bfa] bg-clip-text text-transparent">
+                    연락하기
+                </span>
+            </h2>
+
+            <p class="text-lg text-slate-400 mb-12 fade-in" style="--delay: 0.1s;">
+                프로젝트 제안, 협업, 또는 궁금한 사항이 있으신가요?<br>
+                아래 이메일로 편하게 연락주세요.
+            </p>
+
+            <div class="fade-in" style="--delay: 0.2s;">
+                <a href="mailto:arnold@gmail.com" class="inline-block btn-pill group">
+                    <span class="flex items-center gap-3">
+                        <svg class="w-5 h-5 group-hover:scale-110 transition" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                        arnold@gmail.com
+                    </span>
+                </a>
+            </div>
+
+            <div class="mt-8 flex gap-6 justify-center fade-in" style="--delay: 0.3s;">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="group">
+                    <svg class="w-8 h-8 text-slate-400 group-hover:text-[#818cf8] transition" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12c0 4.41 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.868-.013-1.703-2.782.603-3.369-1.343-3.369-1.343-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.547 2.914 1.186.092-.923.35-1.547.636-1.903-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.167 22 16.418 22 12c0-5.52-4.48-10-10-10z"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="group">
+                    <svg class="w-8 h-8 text-slate-400 group-hover:text-[#a78bfa] transition" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.39v-1.2h-2.84v8.37h2.84v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.84M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-slate-700/20 text-center text-slate-500 text-sm">
+        <div class="max-w-5xl mx-auto">
+            <p>&copy; 2024 Arnold. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Counter animation for stats
+        const counterObserverOptions = {
+            threshold: 0.5
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.hasAttribute('data-animated')) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const start = Date.now();
+
+                    const animate = () => {
+                        const elapsed = Date.now() - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const easeOut = 1 - Math.pow(1 - progress, 3);
+                        const value = Math.floor(target * easeOut);
+                        counter.textContent = value;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animate);
+                        } else {
+                            counter.textContent = target;
+                        }
+                    };
+
+                    animate();
+                    counter.setAttribute('data-animated', 'true');
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, counterObserverOptions);
+
+        document.querySelectorAll('.counter').forEach(element => {
+            counterObserver.observe(element);
+        });
+
+        // Scrollspy for navigation links
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
